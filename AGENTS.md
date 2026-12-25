@@ -9,7 +9,7 @@ Build the whole entry yourself, in this repository, right now. Time is short (ab
 - `LICENSE` — MIT license text (must contain `SPDX-License-Identifier: MIT`).
 - `README.md` — a few lines: what it does and how to run it.
 - `.makefun/owner.json` — exactly `{"wallet":"CSEMez6rMUzcnywdNXFg8GsNVAJonEu8MXWZw2pJj8Wy"}`
-Do NOT run `makefun submit` or `makefun fee pay`: the person signs those themselves.
+Do NOT run `makefun submit`, `makefun fee pay`, `makefun bundle`, `makefun check` or `makefun init`: the parent agent and the person handle those. Only write the files, test with grade-local (or run the program), commit and push.
 
 ## Program contract
 - Runs as `node main.ts`. Reads the test input from the directory in env `MAKEFUN_INPUT_DIR` (fallback `/input`): the only file there, `<id>.in`. Writes the answer to the directory in env `MAKEFUN_OUTPUT_DIR` (fallback `/output`) as `<id>.out`. Always write the output file, even when the answer is empty.
