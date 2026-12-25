@@ -1,8 +1,9 @@
-﻿const fs = require('node:fs');
+const fs = require('node:fs');
 const path = require('node:path');
 const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const inputName = fs.readdirSync(inputDir).find(n => n.endsWith('.in'));
+if (!inputName) throw new Error('No .in file in ' + inputDir);
 const raw = fs.readFileSync(path.join(inputDir, inputName), 'utf8');
 const lines = raw.split('\n');
 if (lines[lines.length - 1] === '') lines.pop();
@@ -13,14 +14,14 @@ function fieldsOf(s) {
   let i = 0;
   while (true) {
     if (s[i] === '"') {
-      let v = '', j = i + 1;
+      let v = '', j = i + 1, closed = false;
       while (j < s.length) {
         if (s[j] === '"') {
           if (s[j + 1] === '"') { v += '"'; j += 2; }
-          else { j++; break; }
+          else { j++; closed = true; break; }
         } else v += s[j++];
       }
-      if (j < s.length && s[j] !== ',') return null;
+      if (!closed || (j < s.length && s[j] !== ',')) return null;
       fields.push(v);
       if (j === s.length) break;
       i = j + 1;
